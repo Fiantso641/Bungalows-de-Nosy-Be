@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 namespace Bungalows;
 
 use PDO;
@@ -9,9 +12,12 @@ final class Annulation
 {
     public function annuler(PDO $db, int $id, string $jour): array
     {
+<<<<<<< Updated upstream
         if (Dates::lire($jour) === null) {
             return ['erreur' => 'Date d’annulation invalide.'];
         }
+=======
+>>>>>>> Stashed changes
         $st = $db->prepare('SELECT * FROM reservation WHERE id = ?');
         $st->execute([$id]);
         $reservation = $st->fetch();
@@ -25,6 +31,7 @@ final class Annulation
             return ['erreur' => 'Impossible d’annuler un séjour terminé.'];
         }
 
+<<<<<<< Updated upstream
         $joursAvant = Dates::ecartJours($jour, $reservation['arrivee']);
         $md = substr($reservation['arrivee'], 5);
         $haute = ($md >= '07-15' && $md <= '09-15') || $md >= '12-15' || $md <= '01-05';
@@ -40,14 +47,46 @@ final class Annulation
             'UPDATE reservation
              SET statut = \'ANNULEE\', penalite = ?, remboursement = ?, annulee_le = ?
              WHERE id = ?'
+=======
+        $jours = Dates::ecartJours($jour, $reservation['arrivee']);
+        $haute = (new Tarification())->estHaute($reservation['arrivee']);
+        $palier0 = $haute ? 28 : 14;
+        $palier30 = $haute ? 14 : 7;
+        $palier70 = $haute ? 4 : 2;
+
+        $pourcentage = 100;
+        if ($jours >= $palier0) {
+            $pourcentage = 0;
+        } elseif ($jours >= $palier30) {
+            $pourcentage = 30;
+        } elseif ($jours >= $palier70) {
+            $pourcentage = 70;
+        }
+
+        $net = (int) $reservation['net'];
+        $penalite = intdiv($net * $pourcentage + 50, 100);
+        $verse = (int) $reservation['verse'];
+        $remboursement = max(0, $verse - $penalite);
+        $resteDu = max(0, $penalite - $verse);
+
+        $upd = $db->prepare(
+            'UPDATE reservation SET statut = \'ANNULEE\', penalite = ?, remboursement = ?, annulee_le = ? WHERE id = ?'
+>>>>>>> Stashed changes
         );
         $upd->execute([$penalite, $remboursement, $jour, $id]);
 
         return [
+<<<<<<< Updated upstream
             'taux' => $taux,
             'penalite' => $penalite,
             'remboursement' => $remboursement,
             'reste_du' => $reste,
+=======
+            'pourcentage' => $pourcentage,
+            'penalite' => $penalite,
+            'remboursement' => $remboursement,
+            'reste_du' => $resteDu,
+>>>>>>> Stashed changes
         ];
     }
 }

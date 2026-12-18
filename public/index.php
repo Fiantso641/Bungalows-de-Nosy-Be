@@ -5,7 +5,14 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+<<<<<<< Updated upstream
 use Bungalows\Sejour;
+=======
+use Bungalows\Validation;
+use Bungalows\Disponibilite;
+use Bungalows\Tarification;
+use Bungalows\Reservation;
+>>>>>>> Stashed changes
 use Bungalows\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -54,6 +61,7 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
+<<<<<<< Updated upstream
 Flight::route('POST /devis', function (): void {
     $db = Base::ouvrir();
     $sejour = new Sejour();
@@ -86,22 +94,80 @@ Flight::route('POST /devis', function (): void {
             ['Acompte', $devis['acompte']],
         ];
     }
+=======
+/** Contrôle une demande et calcule son devis. */
+Flight::route('POST /devis', function (): void {
+    $db = Base::ouvrir();
+    $d = demande();
+    $jour = jourDuFormulaire();
+    $d['jour'] = $jour;
+
+    $erreurs = (new Validation())->demander($db, $d, $jour);
+    $devis = null;
+
+    if (empty($erreurs)) {
+        $disponible = new Disponibilite();
+        if ($disponible->conflit($db, $d['id_bungalow'], $d['arrivee'], $d['depart'])) {
+            $erreurs[] = 'Bungalow occupé sur une partie du séjour.';
+        }
+
+        $tarification = new Tarification();
+        $st = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+        $st->execute([$d['id_bungalow']]);
+        $bungalow = $st->fetch();
+        $nuits = \Bungalows\Dates::nuits($d['arrivee'], $d['depart']);
+        $minimum = $tarification->dureeMinimale($nuits);
+        if (count($nuits) < $minimum) {
+            $erreurs[] = 'Séjour minimal : ' . $minimum . ' nuits.';
+        }
+
+        if (empty($erreurs)) {
+            $devis = $tarification->calculer($db, $bungalow, $d, $jour);
+        }
+    }
+
+    $lignes = [];
+    $detail = [];
+    if ($devis) {
+        $lignes = [
+            ['Nombre de nuits', $devis['nombre_nuits']],
+            ['Sous-total', $devis['sous_total']],
+            ['Remise', $devis['remise_pourcentage'] ? $devis['remise_type'] . ' (' . $devis['remise_pourcentage'] . ' %)' : 'Aucune'],
+            ['Remise en ariary', $devis['remise']],
+            ['Net', $devis['net']],
+            ['Taxe de séjour', $devis['taxe']],
+            ['Total', $devis['total']],
+            ['Acompte', $devis['acompte']],
+        ];
+        $detail = $devis['detail'];
+    }
+
+>>>>>>> Stashed changes
     page([
         'jour' => $jour,
         'saisie' => $d,
         'resultat' => [
             'erreurs' => $erreurs,
             'lignes' => $lignes,
+<<<<<<< Updated upstream
             'detail' => $devis['detail'] ?? [],
+=======
+            'detail' => $detail,
+>>>>>>> Stashed changes
             'reservable' => $devis !== null,
         ],
     ]);
 });
 
+<<<<<<< Updated upstream
+=======
+/** Refait tous les calculs puis réserve sous verrou. */
+>>>>>>> Stashed changes
 Flight::route('POST /reserver', function (): void {
     $db = Base::ouvrir();
     $d = demande();
     $jour = jourDuFormulaire();
+<<<<<<< Updated upstream
     $resultat = (new Sejour())->reserver($db, $d, $jour);
     if (isset($resultat['erreurs'])) {
         page([
@@ -115,10 +181,48 @@ Flight::route('POST /reserver', function (): void {
         'jour' => $jour,
         'saisie' => $d,
         'message' => ['type' => 'ok', 'texte' => 'Réservation enregistrée, numéro ' . $resultat['id'] . '.'],
+=======
+    $d['jour'] = $jour;
+
+    $erreurs = (new Validation())->demander($db, $d, $jour);
+    $devis = null;
+    if (empty($erreurs)) {
+        $tarification = new Tarification();
+        $nuits = \Bungalows\Dates::nuits($d['arrivee'], $d['depart']);
+        $minimum = $tarification->dureeMinimale($nuits);
+        if (count($nuits) < $minimum) {
+            $erreurs[] = 'Séjour minimal : ' . $minimum . ' nuits.';
+        }
+        if (empty($erreurs)) {
+            $st = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+            $st->execute([$d['id_bungalow']]);
+            $bungalow = $st->fetch();
+            $devis = $tarification->calculer($db, $bungalow, $d, $jour);
+        }
+    }
+
+    if (!empty($erreurs)) {
+        page([
+            'jour' => $jour,
+            'saisie' => $d,
+            'message' => ['type' => 'erreur', 'texte' => implode(' ', $erreurs)],
+        ]);
+        return;
+    }
+
+    $resultat = (new Reservation())->enregistrer($db, $d, $devis);
+    page([
+        'jour' => $jour,
+        'saisie' => $d,
+        'message' => isset($resultat['erreur'])
+            ? ['type' => 'erreur', 'texte' => $resultat['erreur']]
+            : ['type' => 'ok', 'texte' => 'Réservation enregistrée, numéro ' . $resultat['id'] . '.'],
+>>>>>>> Stashed changes
     ]);
 });
 
 Flight::route('POST /annuler/@id', function (string $id): void {
+<<<<<<< Updated upstream
     $jour = jourDuFormulaire();
     $resultat = (new Annulation())->annuler(Base::ouvrir(), (int) $id, $jour);
     if (isset($resultat['erreur'])) {
@@ -130,6 +234,18 @@ Flight::route('POST /annuler/@id', function (string $id): void {
                 . ' Ar; remboursement : ' . $resultat['remboursement']
                 . ' Ar; reste dû : ' . $resultat['reste_du'] . ' Ar.',
         ];
+=======
+    $db = Base::ouvrir();
+    $jour = jourDuFormulaire();
+    $resultat = (new Annulation())->annuler($db, (int) $id, $jour);
+    if (isset($resultat['erreur'])) {
+        $message = ['type' => 'erreur', 'texte' => $resultat['erreur']];
+    } else {
+        $texte = 'Réservation annulée : pénalité ' . number_format($resultat['penalite'], 0, ',', ' ')
+            . ' Ar, remboursement ' . number_format($resultat['remboursement'], 0, ',', ' ')
+            . ' Ar, reste dû ' . number_format($resultat['reste_du'], 0, ',', ' ') . ' Ar.';
+        $message = ['type' => 'ok', 'texte' => $texte];
+>>>>>>> Stashed changes
     }
     page(['jour' => $jour, 'message' => $message]);
 });
