@@ -11,6 +11,7 @@ use Bungalows\Disponibilite;
 use Bungalows\Tarification;
 use Bungalows\Annulation;
 use Bungalows\Reservation;
+use Bungalows\Recherche;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -31,6 +32,10 @@ function page(array $extra = []): void
         'saisie' => [],
         'resultat' => null,
         'message' => null,
+        'disponibles' => [],
+        'recherche' => [],
+        'historique' => [],
+        'emailHistorique' => '',
     ]);
 }
 
@@ -192,6 +197,105 @@ Flight::route('POST /reserver', function (): void {
         'jour' => $jour,
         'message' => ['type' => 'ok', 'texte' => 'Réservation enregistrée sous le numéro ' . $resultat['id'] . '.'],
     ]);
+});
+
+Flight::route('POST /recherche', function (): void {
+    $d = Flight::request()->data;
+    $arrivee = (string) $d->arrivee;
+    $depart = (string) $d->depart;
+    $adultes = max(1, (int) $d->adultes);
+    $enfants = max(0, (int) $d->enfants);
+
+    $disponibles = [];
+    $erreur = null;
+    if (Dates::lire($arrivee) === null || Dates::lire($depart) === null || $depart <= $arrivee) {
+        $erreur = 'Dates de recherche invalides : le départ doit être après l’arrivée.';
+    } else {
+        $disponibles = (new Recherche(Base::ouvrir()))->disponibles($arrivee, $depart, $adultes, $enfants);
+    }
+
+    page([
+        'disponibles' => $disponibles,
+        'recherche' => compact('arrivee', 'depart', 'adultes', 'enfants'),
+        'message' => $erreur ? ['type' => 'erreur', 'texte' => $erreur] : null,
+    ]);
+});
+
+Flight::route('POST /historique', function (): void {
+    $email = trim((string) Flight::request()->data->email);
+    $historique = $email !== ''
+        ? (new Recherche(Base::ouvrir()))->historique($email)
+        : [];
+    page([
+        'historique' => $historique,
+        'emailHistorique' => $email,
+        'message' => $email === '' ? ['type' => 'erreur', 'texte' => 'Veuillez saisir un email.'] : null,
+    ]);
+});
+
+Flight::route('GET /api/bungalows', function (): void {
+    $db = Base::ouvrir();
+    Flight::json($db->query('SELECT * FROM bungalow ORDER BY id')->fetchAll());
+});
+
+Flight::route('GET /api/reservations', function (): void {
+    $db = Base::ouvrir();
+    $rows = $db->query('SELECT r.*, b.nom AS bungalow
+                        FROM reservation r JOIN bungalow b ON b.id = r.id_bungalow
+                        ORDER BY r.arrivee, r.id')->fetchAll();
+    Flight::json($rows);
+});
+
+Flight::route('GET /api/disponibilite', function (): void {
+    $q = Flight::request()->query;
+    $arrivee = (string) $q->arrivee;
+    $depart = (string) $q->depart;
+    $adultes = max(1, (int) ($q->adultes ?: 1));
+    $enfants = max(0, (int) ($q->enfants ?: 0));
+
+    if (Dates::lire($arrivee) === null || Dates::lire($depart) === null || $depart <= $arrivee) {
+        Flight::json(['erreur' => 'Paramètres arrivee/depart invalides'], 400);
+        return;
+    }
+
+    Flight::json([
+        'arrivee' => $arrivee,
+        'depart' => $depart,
+        'bungalows' => (new Recherche(Base::ouvrir()))->disponibles($arrivee, $depart, $adultes, $enfants),
+    ]);
+});
+
+Flight::route('GET /api/historique', function (): void {
+    $email = trim((string) Flight::request()->query->email);
+    if ($email === '') {
+        Flight::json(['erreur' => 'Paramètre email requis'], 400);
+        return;
+    }
+    Flight::json((new Recherche(Base::ouvrir()))->historique($email));
+});
+
+Flight::route('GET /export/reservations', function (): void {
+    $db = Base::ouvrir();
+    $rows = $db->query('SELECT r.id, b.nom AS bungalow, r.nom_client, r.email,
+                               r.arrivee, r.depart, r.adultes, r.enfants, r.statut,
+                               r.net, r.taxe, r.verse
+                        FROM reservation r JOIN bungalow b ON b.id = r.id_bungalow
+                        ORDER BY r.arrivee, r.id')->fetchAll();
+
+    Flight::response()
+        ->header('Content-Type', 'text/csv; charset=utf-8')
+        ->header('Content-Disposition', 'attachment; filename="reservations.csv"');
+
+    $output = fopen('php://output', 'w');
+    fputcsv($output, array_keys($rows[0] ?? [
+        'id' => '', 'bungalow' => '', 'nom_client' => '', 'email' => '',
+        'arrivee' => '', 'depart' => '', 'adultes' => '', 'enfants' => '',
+        'statut' => '', 'net' => '', 'taxe' => '', 'verse' => '',
+    ]), ';');
+    foreach ($rows as $row) {
+        fputcsv($output, $row, ';');
+    }
+    fclose($output);
 });
 
 Flight::start();

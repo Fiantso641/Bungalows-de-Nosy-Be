@@ -95,6 +95,64 @@ $s = $saisie;
 <?php endif; ?>
 
 <section>
+  <h2>Rechercher des bungalows disponibles</h2>
+  <form method="post" action="/recherche" class="grille">
+    <label>Arrivée <input type="date" name="arrivee" value="<?= $e($recherche['arrivee'] ?? '') ?>"></label>
+    <label>Départ <input type="date" name="depart" value="<?= $e($recherche['depart'] ?? '') ?>"></label>
+    <label>Adultes <input type="number" name="adultes" min="1" value="<?= $e($recherche['adultes'] ?? 2) ?>"></label>
+    <label>Enfants <input type="number" name="enfants" min="0" value="<?= $e($recherche['enfants'] ?? 0) ?>"></label>
+    <label>&nbsp;<button type="submit">Rechercher</button></label>
+  </form>
+  <?php if (!empty($recherche)): ?>
+    <?php if (empty($disponibles)): ?>
+      <p class="erreur">Aucun bungalow disponible pour cette recherche.</p>
+    <?php else: ?>
+      <ul>
+        <?php foreach ($disponibles as $b): ?>
+          <li><?= $e($b['nom']) ?> — <?= $e($b['capacite']) ?> places — <?= $ar($b['prix_base']) ?> / nuit</li>
+        <?php endforeach; ?>
+      </ul>
+    <?php endif; ?>
+  <?php endif; ?>
+</section>
+
+<section>
+  <h2>Historique client</h2>
+  <form method="post" action="/historique" class="grille">
+    <label>Email <input type="email" name="email" value="<?= $e($emailHistorique) ?>" placeholder="client@exemple.mg"></label>
+    <label>&nbsp;<button type="submit">Afficher l’historique</button></label>
+  </form>
+  <?php if ($emailHistorique !== ''): ?>
+    <?php if (empty($historique)): ?>
+      <p>Aucune réservation trouvée.</p>
+    <?php else: ?>
+      <table>
+        <tr><th>N°</th><th>Bungalow</th><th>Séjour</th><th>Statut</th><th class="n">Net</th></tr>
+        <?php foreach ($historique as $r): ?>
+          <tr>
+            <td><?= $e($r['id']) ?></td>
+            <td><?= $e($r['bungalow']) ?></td>
+            <td><?= $e($r['arrivee']) ?> → <?= $e($r['depart']) ?></td>
+            <td><?= $e($r['statut']) ?></td>
+            <td class="n"><?= $ar($r['net']) ?></td>
+          </tr>
+        <?php endforeach; ?>
+      </table>
+    <?php endif; ?>
+  <?php endif; ?>
+</section>
+
+<section>
+  <h2>Exports et API</h2>
+  <p><a href="/export/reservations">Télécharger les réservations en CSV</a></p>
+  <p>
+    <a href="/api/bungalows">API bungalows</a> —
+    <a href="/api/reservations">API réservations</a> —
+    <a href="/api/disponibilite?arrivee=2027-04-05&amp;depart=2027-04-12&amp;adultes=2&amp;enfants=0">API disponibilité</a>
+  </p>
+</section>
+
+<section>
   <h2>Réservations</h2>
   <table>
     <tr><th>N°</th><th>Bungalow</th><th>Client</th><th>Séjour</th><th class="n">Net</th><th class="n">Versé</th><th>Statut</th><th></th></tr>
