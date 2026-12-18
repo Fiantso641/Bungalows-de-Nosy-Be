@@ -5,6 +5,8 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Sejour;
+use Bungalows\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -52,9 +54,84 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
-//   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
+Flight::route('POST /devis', function (): void {
+    $db = Base::ouvrir();
+    $sejour = new Sejour();
+    $d = demande();
+    $jour = jourDuFormulaire();
+    $erreurs = $sejour->valider($db, $d, $jour);
+    $devis = null;
+    if ($erreurs === []) {
+        if ($sejour->indisponible($db, $d['id_bungalow'], $d['arrivee'], $d['depart'])) {
+            $erreurs[] = 'Le bungalow est occupé sur une partie du séjour.';
+        }
+        if ($erreurs === []) {
+            $devis = $sejour->devis($db, $d, $jour);
+            if (isset($devis['erreur'])) {
+                $erreurs[] = $devis['erreur'];
+                $devis = null;
+            }
+        }
+    }
+    $lignes = [];
+    if ($devis !== null) {
+        $lignes = [
+            ['Nombre de nuits', $devis['nombre_nuits'] . ' nuit(s)'],
+            ['Sous-total', $devis['sous_total']],
+            ['Remise', $devis['remise_type'] . ' (' . $devis['remise_pourcentage'] . ' %)'],
+            ['Montant de la remise', $devis['remise']],
+            ['Net', $devis['net']],
+            ['Taxe de séjour (sur place)', $devis['taxe']],
+            ['Total', $devis['total']],
+            ['Acompte', $devis['acompte']],
+        ];
+    }
+    page([
+        'jour' => $jour,
+        'saisie' => $d,
+        'resultat' => [
+            'erreurs' => $erreurs,
+            'lignes' => $lignes,
+            'detail' => $devis['detail'] ?? [],
+            'reservable' => $devis !== null,
+        ],
+    ]);
+});
+
+Flight::route('POST /reserver', function (): void {
+    $db = Base::ouvrir();
+    $d = demande();
+    $jour = jourDuFormulaire();
+    $resultat = (new Sejour())->reserver($db, $d, $jour);
+    if (isset($resultat['erreurs'])) {
+        page([
+            'jour' => $jour,
+            'saisie' => $d,
+            'message' => ['type' => 'erreur', 'texte' => implode(' ', $resultat['erreurs'])],
+        ]);
+        return;
+    }
+    page([
+        'jour' => $jour,
+        'saisie' => $d,
+        'message' => ['type' => 'ok', 'texte' => 'Réservation enregistrée, numéro ' . $resultat['id'] . '.'],
+    ]);
+});
+
+Flight::route('POST /annuler/@id', function (string $id): void {
+    $jour = jourDuFormulaire();
+    $resultat = (new Annulation())->annuler(Base::ouvrir(), (int) $id, $jour);
+    if (isset($resultat['erreur'])) {
+        $message = ['type' => 'erreur', 'texte' => $resultat['erreur']];
+    } else {
+        $message = [
+            'type' => 'ok',
+            'texte' => 'Réservation annulée. Pénalité : ' . $resultat['penalite']
+                . ' Ar; remboursement : ' . $resultat['remboursement']
+                . ' Ar; reste dû : ' . $resultat['reste_du'] . ' Ar.',
+        ];
+    }
+    page(['jour' => $jour, 'message' => $message]);
+});
 
 Flight::start();
