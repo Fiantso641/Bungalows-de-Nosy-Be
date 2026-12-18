@@ -6,6 +6,10 @@ namespace Bungalows;
 use PDO;
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+/** Validation des règles du niveau 1 pour une demande de séjour. */
+>>>>>>> Stashed changes
 =======
 /** Validation des règles du niveau 1 pour une demande de séjour. */
 >>>>>>> Stashed changes
@@ -14,6 +18,10 @@ final class Demande
     public function __construct(private PDO $db) {}
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+    /** Retourne les refus applicables à une demande. */
+>>>>>>> Stashed changes
 =======
     /** Retourne les refus applicables à une demande. */
 >>>>>>> Stashed changes
@@ -23,23 +31,35 @@ final class Demande
         $depart = (string) ($demande['depart'] ?? '');
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         if (Dates::lire($arrivee) === null || Dates::lire($depart) === null) {
             return ['Date invalide : les deux dates doivent être des dates réelles au format AAAA-MM-JJ.'];
 =======
+=======
+>>>>>>> Stashed changes
         $dateArrivee = Dates::lire($arrivee);
         $dateDepart = Dates::lire($depart);
         if ($dateArrivee === null || $dateDepart === null) {
             return ["Date invalide : les deux dates doivent être des dates réelles au format AAAA-MM-JJ."];
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
         }
 
         $erreurs = [];
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         $stmt = $this->db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
         $stmt->execute(['id' => (int) ($demande['id_bungalow'] ?? 0)]);
         $bungalow = $stmt->fetch();
 
+=======
+        $stmt = $this->db->prepare('SELECT id, nom, capacite, prix_base FROM bungalow WHERE id = :id');
+        $stmt->execute(['id' => (int) ($demande['id_bungalow'] ?? 0)]);
+        $bungalow = $stmt->fetch();
+>>>>>>> Stashed changes
 =======
         $stmt = $this->db->prepare('SELECT id, nom, capacite, prix_base FROM bungalow WHERE id = :id');
         $stmt->execute(['id' => (int) ($demande['id_bungalow'] ?? 0)]);
@@ -58,8 +78,11 @@ final class Demande
         if ($depart <= $arrivee) {
             $erreurs[] = 'Le départ doit être strictement après l’arrivée.';
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         } elseif (count(Dates::nuits($arrivee, $depart)) > 30) {
             $erreurs[] = 'Un séjour dure 30 nuits au plus.';
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
         }
@@ -75,12 +98,15 @@ final class Demande
         }
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         if ($bungalow && $adultes >= 0 && $enfants >= 0) {
             $places = $adultes + intdiv($enfants + 1, 2);
             $capacite = (int) $bungalow['capacite'];
             if ($places > $capacite) {
                 $erreurs[] = 'Capacité dépassée : ' . $places . ' place(s) occupée(s) pour ' . $capacite . ' place(s).';
 =======
+=======
+>>>>>>> Stashed changes
         if ($depart > $arrivee) {
             $nuits = count(Dates::nuits($arrivee, $depart));
             if ($nuits > 30) {
@@ -93,6 +119,9 @@ final class Demande
             $places = $adultes + $placesEnfants;
             if ($places > (int) $bungalow['capacite']) {
                 $erreurs[] = 'Capacité dépassée : ' . $adultes . ' adulte(s) et ' . $enfants . ' enfant(s) occupent ' . $places . ' place(s) pour ' . $bungalow['capacite'] . ' place(s).';
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
             }
         }

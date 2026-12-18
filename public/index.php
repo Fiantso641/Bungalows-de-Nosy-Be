@@ -6,9 +6,15 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 use Bungalows\Dates;
 use Bungalows\Demande;
 use Bungalows\Disponibilite;
+=======
+use Bungalows\Demande;
+use Bungalows\Disponibilite;
+use Bungalows\Dates;
+>>>>>>> Stashed changes
 =======
 use Bungalows\Demande;
 use Bungalows\Disponibilite;
@@ -62,6 +68,10 @@ function jourDuFormulaire(): string
 Flight::route('GET /', fn () => page());
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+// Règles de niveau 1 : validation de la demande puis disponibilité.
+>>>>>>> Stashed changes
 =======
 // Règles de niveau 1 : validation de la demande puis disponibilité.
 >>>>>>> Stashed changes
@@ -88,7 +98,10 @@ Flight::route('POST /devis', function (): void {
         page([
             'saisie' => $saisie,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
             'jour' => $jour,
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
             'resultat' => [
@@ -105,7 +118,10 @@ Flight::route('POST /devis', function (): void {
     page([
         'saisie' => $saisie,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         'jour' => $jour,
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
         'resultat' => [
@@ -118,7 +134,11 @@ Flight::route('POST /devis', function (): void {
 });
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
+=======
+// À AJOUTER AU NIVEAU 3 :
+>>>>>>> Stashed changes
 =======
 // À AJOUTER AU NIVEAU 3 :
 >>>>>>> Stashed changes
