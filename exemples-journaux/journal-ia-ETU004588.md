@@ -11,6 +11,8 @@
 | 1 | 10h50 | Assistant X, modèle Y | Différence entre `BEGIN` et `BEGIN IMMEDIATE` en SQLite | Gardée (explication) | Aucune, réécrit à ma façon dans `NOTES.md` | Essai à la main avec deux connexions | `4e1f9a2` |
 | 2 | 12h30 | Assistant X, modèle Y | Écrire tout le calcul du devis | **Rejetée** | Code à base de nombres à virgule : réécrit en entiers | Vanille vendredi 5 février : 216 000 Ar | `18f7a5d` |
 | 3 | 13h40 | Assistant X, modèle Y | Cas de test pour la remise de fidélité | Modifiée | Un cas donnait 5 % en haute saison, contraire à R9 : supprimé | Exemples C, D, D2, E de l'énoncé | `3b5a8f1` |
+| 4 | 14h20 | Assistant X, modèle Y | Ajouter un cas de test pour une remise de 10% en basse saison | Gardée | Aucune, le cas est pertinent | Vérifié avec les données de l'énoncé | `7a3c6e2` |
+| 5 | 15h00 | Assistant X, modèle Y | Vérifier la prise en compte de la durée dans le calcul de remise | Modifiée | Précision demandée sur la durée minimale pour la remise | Testé avec un séjour de 3 nuits | `9b1e7f4` |
 
 ## Bilan personnel
 
