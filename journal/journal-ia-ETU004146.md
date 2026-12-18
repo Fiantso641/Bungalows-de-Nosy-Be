@@ -1,4 +1,4 @@
-# Journal d'usage de l'IA individuel
+# Journal d'usage de l'IA individuel (exemple rempli)
 
 **Nom et prénom :** RAKOTOARIVELO Anjaraniavo Fiantso
 **Numéro étudiant :** ETU004146
@@ -8,15 +8,17 @@
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | 13h00 | GitHub Copilot, MAI Code 2 Flash | Implémenter les règles du niveau 2 R5 à R12 | Modifiée | Calculs en entiers et tests des jeux d'essai | Prix et remises vérifiés | `744487a` |
-| 2 | 13h10 | GitHub Copilot, MAI Code 2 Flash | Implémenter l'annulation R13 à R14 | Modifiée | Paliers regroupés dans une classe | Annulation testée | `0a4d0a4` |
-| 3 | 13h40 | GitHub Copilot, MAI Code 2 Flash | Réserver de manière sûre R15 | Modifiée | Transaction BEGIN IMMEDIATE ajoutée | Double réservation refusée | `744487a` |
+| 1 | 13h00 | GitHub Copilot, MAI Code 2 Flash | Implémenter les saisons, week-end et séjour minimal R5 à R7 | Modifiée | Classe `Tarification` ajoutée avec calcul entier des prix | Prix 180 000, 216 000 et 324 000 ; durées minimales vérifiées | `742415a` |
+| 2 | 13h05 | GitHub Copilot, MAI Code 2 Flash | Implémenter l'annulation R13 à R14 | Modifiée | Paliers regroupés dans `Annulation.php` et saison décidée par la nuit d'arrivée | Annulation réussie, déjà annulée et réservation inconnue | `0a4d0a4` |
+| 3 | 13h20 | GitHub Copilot, MAI Code 2 Flash | Compléter les notes et les journaux | Gardée | Structure des modèles conservée et vrais hashes utilisés | Recherche des marqueurs de conflit et validation PHP | `5d97385` |
+| 4 | 13h25 | GitHub Copilot, MAI Code 2 Flash | Implémenter les séjours R8 à R12 | Modifiée | Logique de remises, taxe et acompte ajustée selon les nouvelles règles | Jeux R8 à R12 vérifiés avec les montants attendus | `744487a` |
+| 5 | 13h30 | GitHub Copilot, MAI Code 2 Flash | Réservation sûre R15 | Modifiée | Vérification et insertion protégées par `BEGIN IMMEDIATE` | Double réservation refusée après la première réservation | `744487a` |
 
 ## Bilan personnel
 
-1. L'IA a proposé des solutions vérifiées avec les données de démonstration.
-2. J'ai compris les calculs en entiers et les bornes des saisons.
-3. Je sais expliquer R10, R12, R14 et R15 sans l'IA.
+1. L'IA a proposé des solutions que j'ai vérifiées avec les données de démonstration et les bornes de l'énoncé.
+2. J'ai compris que les coefficients de saison et de week-end se multiplient avant l'arrondi entier.
+3. R14 : seule la nuit d'arrivée décide si les seuils d'annulation sont doublés.
 
 ## Déclaration
 
