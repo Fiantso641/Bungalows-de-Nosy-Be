@@ -2,7 +2,7 @@
 
 **Nom et prénom :** RAKOTOARIVELO Anjaraniavo Fiantso
 **Numéro étudiant :** ETU4146
-**Binôme avec :** RAKOTOARIVAO Nambinintoky Yvon (ETU004588)
+**Binôme avec :** RAKOTOARIVAO Nambinintoky Yvon (ETU004588 )
 
 ## Journal
 
