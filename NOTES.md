@@ -46,7 +46,9 @@ Condition unique : `arrivee1 < depart2 AND arrivee2 < depart1`.
 1. Deux séjours se chevauchent lorsque leurs intervalles se croisent par au moins une nuit. La condition unique est `arrivee1 < depart2 AND arrivee2 < depart1`.
 2. Une chambre libérée après le départ du matin peut accueillir un nouveau client qui arrive le même jour. Par exemple, le séjour 10 → 14 janvier donne à Rasoa le bungalow le 14 janvier ; les deux séjours ne partagent aucune nuit.
 3. Si un client souhaite annuler sa réservation, les pénalités dépendent de la date d'annulation par rapport à la date d'arrivée. Plus l'annulation est proche de la date d'arrivée, plus les pénalités sont élevées.
-4. La durée minimale de séjour varie en fonction de la saison et du type de bungalow. Par exemple, en haute saison, la durée minimale peut être de 7 nuits, tandis qu'en basse saison, elle peut être réduite à 2 nuits.
+4. La durée minimale de séjour varie en fonction de la saison : 5 nuits à Noël, 3 nuits en haute saison, sinon 1 nuit.
+5. Dans l'exemple C, la remise de fidélité est écartée parce que la remise de longue durée est plus forte ; dans l'exemple E, elle n'est pas applicable dès qu'une nuit tombe en haute saison.
+6. L'acompte normal est arrondi au millier supérieur ; il devient égal au net entier si l'arrivée est dans moins de 7 jours.
 
 ## Bogue le plus instructif
 

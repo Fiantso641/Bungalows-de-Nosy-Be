@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+use PDO;
+
 final class Tarification
 {
     /** Coefficient de saison en pourcentage pour une date donnée. */
@@ -74,5 +76,91 @@ final class Tarification
         if ($noel) return 5;
         if ($haute) return 3;
         return 1;
+    }
+
+    public function pourcentage(int $valeur, int $pourcentage): int
+    {
+        return intdiv($valeur * $pourcentage + 50, 100);
+    }
+
+    public function sejoursTermines(PDO $db, string $email, string $jour): int
+    {
+        $stmt = $db->prepare("SELECT COUNT(*) FROM reservation
+                              WHERE LOWER(TRIM(email)) = LOWER(TRIM(:email))
+                                AND statut = 'CONFIRMEE'
+                                AND depart <= :jour");
+        $stmt->execute(['email' => $email, 'jour' => $jour]);
+        return (int) $stmt->fetchColumn();
+    }
+
+    public function devis(array $demande, string $jour, int $base, array $nuits, PDO $db): array
+    {
+        [$detail, $sousTotal] = $this->calculer($base, $nuits);
+
+        $remisePourcentage = 0;
+        $remiseType = 'aucune';
+
+        $nombreNuits = count($nuits);
+        if ($nombreNuits >= 14) {
+            $remisePourcentage = 15;
+            $remiseType = 'longue durée';
+        } elseif ($nombreNuits >= 7) {
+            $remisePourcentage = 10;
+            $remiseType = 'longue durée';
+        }
+
+        $haute = false;
+        foreach ($nuits as $nuit) {
+            if ($this->estHauteSaison($nuit)) {
+                $haute = true;
+                break;
+            }
+        }
+
+        if (!$haute) {
+            $termines = $this->sejoursTermines($db, (string) $demande['email'], $jour);
+            $fidélité = 0;
+            if ($termines >= 5) {
+                $fidélité = 8;
+            } elseif ($termines >= 2) {
+                $fidélité = 5;
+            }
+
+            if ($fidélité > 0 && ($fidélité > $remisePourcentage ||
+                ($fidélité === $remisePourcentage && $remiseType === 'aucune'))) {
+                $remisePourcentage = $fidélité;
+                $remiseType = 'fidélité';
+            }
+        }
+
+        $remise = $remisePourcentage > 0
+            ? $this->pourcentage($sousTotal, $remisePourcentage)
+            : 0;
+        $net = $sousTotal - $remise;
+
+        $taxe = (int) $demande['adultes'] * 2000 * min($nombreNuits, 7);
+        $total = $net + $taxe;
+
+        $joursAvant = Dates::ecartJours($jour, (string) $demande['arrivee']);
+        if ($joursAvant >= 0 && $joursAvant < 7) {
+            $acompte = $net;
+        } else {
+            $acompte = $this->pourcentage($net, 30);
+            $acompte = intdiv($acompte + 999, 1000) * 1000;
+            $acompte = min($acompte, $net);
+        }
+
+        return [
+            'detail' => $detail,
+            'nuits' => $nombreNuits,
+            'sous_total' => $sousTotal,
+            'remise_type' => $remiseType,
+            'remise_pourcentage' => $remisePourcentage,
+            'remise' => $remise,
+            'net' => $net,
+            'taxe' => $taxe,
+            'total' => $total,
+            'acompte' => $acompte,
+        ];
     }
 }
