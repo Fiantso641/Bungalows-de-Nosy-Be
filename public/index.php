@@ -9,6 +9,7 @@ use Bungalows\Dates;
 use Bungalows\Demande;
 use Bungalows\Disponibilite;
 use Bungalows\Tarification;
+use Bungalows\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -115,5 +116,36 @@ Flight::route('POST /devis', function (): void {
     ]);
 });
 
-// Les routes réserver et annuler seront ajoutées aux niveaux suivants.
+Flight::route('POST /annuler/@id', function ($id): void {
+    $jour = jourDuFormulaire();
+    try {
+        $resultat = (new Annulation(Base::ouvrir()))->annuler((int) $id, $jour);
+    } catch (Throwable $e) {
+        page([
+            'jour' => $jour,
+            'message' => ['type' => 'erreur', 'texte' => 'Erreur lors de l\'annulation : ' . $e->getMessage()],
+        ]);
+        return;
+    }
+
+    if (isset($resultat['erreur'])) {
+        page([
+            'jour' => $jour,
+            'message' => ['type' => 'erreur', 'texte' => $resultat['erreur']],
+        ]);
+        return;
+    }
+
+    $calcul = $resultat['calcul'];
+    page([
+        'jour' => $jour,
+        'message' => [
+            'type' => 'ok',
+            'texte' => 'Réservation annulée : pénalité ' . number_format($calcul['penalite'], 0, ',', ' ') .
+                ' Ar, remboursement ' . number_format($calcul['remboursement'], 0, ',', ' ') .
+                ' Ar, reste dû ' . number_format($calcul['reste_du'], 0, ',', ' ') . ' Ar.',
+        ],
+    ]);
+});
+
 Flight::start();
