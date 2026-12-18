@@ -5,9 +5,15 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+<<<<<<< Updated upstream
 use Bungalows\Dates;
 use Bungalows\Demande;
 use Bungalows\Disponibilite;
+=======
+use Bungalows\Demande;
+use Bungalows\Disponibilite;
+use Bungalows\Dates;
+>>>>>>> Stashed changes
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -55,6 +61,10 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
+<<<<<<< Updated upstream
+=======
+// Règles de niveau 1 : validation de la demande puis disponibilité.
+>>>>>>> Stashed changes
 Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();
@@ -77,7 +87,10 @@ Flight::route('POST /devis', function (): void {
         $nuits = count(Dates::nuits($saisie['arrivee'], $saisie['depart']));
         page([
             'saisie' => $saisie,
+<<<<<<< Updated upstream
             'jour' => $jour,
+=======
+>>>>>>> Stashed changes
             'resultat' => [
                 'erreurs' => [],
                 'lignes' => [['Nombre de nuits', (string) $nuits]],
@@ -91,7 +104,10 @@ Flight::route('POST /devis', function (): void {
 
     page([
         'saisie' => $saisie,
+<<<<<<< Updated upstream
         'jour' => $jour,
+=======
+>>>>>>> Stashed changes
         'resultat' => [
             'erreurs' => $erreurs,
             'lignes' => [],
@@ -101,7 +117,11 @@ Flight::route('POST /devis', function (): void {
     ]);
 });
 
+<<<<<<< Updated upstream
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
+=======
+// À AJOUTER AU NIVEAU 3 :
+>>>>>>> Stashed changes
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 

@@ -1,8 +1,13 @@
 # Journal de bord individuel (exemple rempli)
 
 **Nom et prénom :** RAKOTOARIVELO Anjaraniavo Fiantso
+<<<<<<< Updated upstream
 **Numéro étudiant :** ETU4146
 **Binôme avec :** RAKOTOARIVAO Nambinintoky Yvon (ETU004588 )
+=======
+**Numéro étudiant :** ETU004146
+**Binôme avec :** RAKOTOARIVAO Nambinintoky Yvon (ETU4588)
+>>>>>>> Stashed changes
 
 ## Journal
 

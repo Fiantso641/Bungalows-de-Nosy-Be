@@ -5,10 +5,18 @@ namespace Bungalows;
 
 use PDO;
 
+<<<<<<< Updated upstream
+=======
+/** Vérifie les chevauchements de réservations et les périodes de fermeture. */
+>>>>>>> Stashed changes
 final class Disponibilite
 {
     public function __construct(private PDO $db) {}
 
+<<<<<<< Updated upstream
+=======
+    /** Une réservation est libre si aucune réservation confirmée ni fermeture ne chevauche ses nuits. */
+>>>>>>> Stashed changes
     public function estLibre(int $idBungalow, string $arrivee, string $depart, ?int $idReservationIgnoree = null): bool
     {
         $sql = 'SELECT COUNT(*) FROM reservation
@@ -16,6 +24,10 @@ final class Disponibilite
                   AND statut = \'CONFIRMEE\'
                   AND arrivee < :depart
                   AND depart > :arrivee';
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
         $params = [
             'id_bungalow' => $idBungalow,
             'arrivee' => $arrivee,
