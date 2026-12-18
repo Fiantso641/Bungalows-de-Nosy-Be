@@ -14,7 +14,7 @@
 | 2 | 18/12 13h00 | 2 | Saison, week-end et séjour minimal R5 à R7 | `742415a` | Vanille : 180 000, vendredi 216 000, haute saison 324 000 | Calcul entier des prix nuit par nuit |
 | 3 | 18/12 13h06 | 3 | Annulation, pénalité et seuils de haute saison R13 à R14 | `0a4d0a4` | Annulation réussie, déjà annulée et réservation inconnue | Seuils doublés en haute saison |
 | 4 | 18/12 13h20 | 1, 2, 3 | Documentation des trois niveaux | `5d97385` | Vérification PHP et absence de marqueurs de conflit | NOTES.md et journaux complétés |
-| 5 | 18/12 13h40 | 2, 3 | Tâches finales R8 à R12/R15 | `abc1234` | Tous les scénarios de test exécutés avec succès | Prêt pour la livraison |
+| 5 | 18/12 13h40 | 2, 3 | Tâches finales R8 à R12/R15 | `744487a` | Tous les scénarios de test exécutés avec succès | Prêt pour la livraison |
 
 ## Relectures croisées
 

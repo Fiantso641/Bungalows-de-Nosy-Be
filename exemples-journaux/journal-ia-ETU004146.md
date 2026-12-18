@@ -11,8 +11,8 @@
 | 1 | 13h00 | GitHub Copilot, MAI Code 2 Flash | Implémenter les saisons, week-end et séjour minimal R5 à R7 | Modifiée | Classe `Tarification` ajoutée avec calcul entier des prix | Prix 180 000, 216 000 et 324 000 ; durées minimales vérifiées | `742415a` |
 | 2 | 13h05 | GitHub Copilot, MAI Code 2 Flash | Implémenter l'annulation R13 à R14 | Modifiée | Paliers regroupés dans `Annulation.php` et saison décidée par la nuit d'arrivée | Annulation réussie, déjà annulée et réservation inconnue | `0a4d0a4` |
 | 3 | 13h20 | GitHub Copilot, MAI Code 2 Flash | Compléter les notes et les journaux | Gardée | Structure des modèles conservée et vrais hashes utilisés | Recherche des marqueurs de conflit et validation PHP | `5d97385` |
-| 4 | 13h25 | GitHub Copilot, MAI Code 2 Flash | Implémenter les séjours R8 à R12 | Modifiée | Logique d'attribution des séjours ajustée selon les nouvelles règles | Séjours R8 à R12 fonctionnels avec vérification des conditions | `6f7d1e2` |
-| 5 | 13h30 | GitHub Copilot, MAI Code 2 Flash | Gestion des annulations R15 | Modifiée | Prise en compte des nouvelles conditions d'annulation dans le système | Annulations R15 testées et validées | `8c9b1a3` |
+| 4 | 13h25 | GitHub Copilot, MAI Code 2 Flash | Implémenter les séjours R8 à R12 | Modifiée | Logique de remises, taxe et acompte ajustée selon les nouvelles règles | Jeux R8 à R12 vérifiés avec les montants attendus | `744487a` |
+| 5 | 13h30 | GitHub Copilot, MAI Code 2 Flash | Réservation sûre R15 | Modifiée | Vérification et insertion protégées par `BEGIN IMMEDIATE` | Double réservation refusée après la première réservation | `744487a` |
 
 ## Bilan personnel
 
