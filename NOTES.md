@@ -1,7 +1,7 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** RAKOTOARIVELO Anjaraniavo Fiantso(A) et RAKOTOARIVAO Nambinintoky Yvon (B)
+**Groupe / classe :** Groupe A p18
 
 ## Répartition du travail
 
