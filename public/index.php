@@ -6,12 +6,18 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 use Bungalows\Sejour;
 =======
+=======
+>>>>>>> Stashed changes
 use Bungalows\Validation;
 use Bungalows\Disponibilite;
 use Bungalows\Tarification;
 use Bungalows\Reservation;
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 use Bungalows\Annulation;
 
@@ -62,6 +68,7 @@ function jourDuFormulaire(): string
 Flight::route('GET /', fn () => page());
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 Flight::route('POST /devis', function (): void {
     $db = Base::ouvrir();
     $sejour = new Sejour();
@@ -95,6 +102,8 @@ Flight::route('POST /devis', function (): void {
         ];
     }
 =======
+=======
+>>>>>>> Stashed changes
 /** Contrôle une demande et calcule son devis. */
 Flight::route('POST /devis', function (): void {
     $db = Base::ouvrir();
@@ -142,6 +151,9 @@ Flight::route('POST /devis', function (): void {
         $detail = $devis['detail'];
     }
 
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
     page([
         'jour' => $jour,
@@ -150,7 +162,11 @@ Flight::route('POST /devis', function (): void {
             'erreurs' => $erreurs,
             'lignes' => $lignes,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
             'detail' => $devis['detail'] ?? [],
+=======
+            'detail' => $detail,
+>>>>>>> Stashed changes
 =======
             'detail' => $detail,
 >>>>>>> Stashed changes
@@ -160,6 +176,10 @@ Flight::route('POST /devis', function (): void {
 });
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+/** Refait tous les calculs puis réserve sous verrou. */
+>>>>>>> Stashed changes
 =======
 /** Refait tous les calculs puis réserve sous verrou. */
 >>>>>>> Stashed changes
@@ -167,6 +187,7 @@ Flight::route('POST /reserver', function (): void {
     $db = Base::ouvrir();
     $d = demande();
     $jour = jourDuFormulaire();
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
     $resultat = (new Sejour())->reserver($db, $d, $jour);
     if (isset($resultat['erreurs'])) {
@@ -182,6 +203,8 @@ Flight::route('POST /reserver', function (): void {
         'saisie' => $d,
         'message' => ['type' => 'ok', 'texte' => 'Réservation enregistrée, numéro ' . $resultat['id'] . '.'],
 =======
+=======
+>>>>>>> Stashed changes
     $d['jour'] = $jour;
 
     $erreurs = (new Validation())->demander($db, $d, $jour);
@@ -217,11 +240,15 @@ Flight::route('POST /reserver', function (): void {
         'message' => isset($resultat['erreur'])
             ? ['type' => 'erreur', 'texte' => $resultat['erreur']]
             : ['type' => 'ok', 'texte' => 'Réservation enregistrée, numéro ' . $resultat['id'] . '.'],
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
     ]);
 });
 
 Flight::route('POST /annuler/@id', function (string $id): void {
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
     $jour = jourDuFormulaire();
     $resultat = (new Annulation())->annuler(Base::ouvrir(), (int) $id, $jour);
@@ -235,6 +262,8 @@ Flight::route('POST /annuler/@id', function (string $id): void {
                 . ' Ar; reste dû : ' . $resultat['reste_du'] . ' Ar.',
         ];
 =======
+=======
+>>>>>>> Stashed changes
     $db = Base::ouvrir();
     $jour = jourDuFormulaire();
     $resultat = (new Annulation())->annuler($db, (int) $id, $jour);
@@ -245,6 +274,9 @@ Flight::route('POST /annuler/@id', function (string $id): void {
             . ' Ar, remboursement ' . number_format($resultat['remboursement'], 0, ',', ' ')
             . ' Ar, reste dû ' . number_format($resultat['reste_du'], 0, ',', ' ') . ' Ar.';
         $message = ['type' => 'ok', 'texte' => $texte];
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
     }
     page(['jour' => $jour, 'message' => $message]);

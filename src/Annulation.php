@@ -1,7 +1,10 @@
 <?php
 declare(strict_types=1);
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
 namespace Bungalows;
@@ -13,9 +16,12 @@ final class Annulation
     public function annuler(PDO $db, int $id, string $jour): array
     {
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         if (Dates::lire($jour) === null) {
             return ['erreur' => 'Date d’annulation invalide.'];
         }
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
         $st = $db->prepare('SELECT * FROM reservation WHERE id = ?');
@@ -31,6 +37,7 @@ final class Annulation
             return ['erreur' => 'Impossible d’annuler un séjour terminé.'];
         }
 
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
         $joursAvant = Dates::ecartJours($jour, $reservation['arrivee']);
         $md = substr($reservation['arrivee'], 5);
@@ -48,6 +55,8 @@ final class Annulation
              SET statut = \'ANNULEE\', penalite = ?, remboursement = ?, annulee_le = ?
              WHERE id = ?'
 =======
+=======
+>>>>>>> Stashed changes
         $jours = Dates::ecartJours($jour, $reservation['arrivee']);
         $haute = (new Tarification())->estHaute($reservation['arrivee']);
         $palier0 = $haute ? 28 : 14;
@@ -71,21 +80,30 @@ final class Annulation
 
         $upd = $db->prepare(
             'UPDATE reservation SET statut = \'ANNULEE\', penalite = ?, remboursement = ?, annulee_le = ? WHERE id = ?'
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
         );
         $upd->execute([$penalite, $remboursement, $jour, $id]);
 
         return [
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
             'taux' => $taux,
             'penalite' => $penalite,
             'remboursement' => $remboursement,
             'reste_du' => $reste,
 =======
+=======
+>>>>>>> Stashed changes
             'pourcentage' => $pourcentage,
             'penalite' => $penalite,
             'remboursement' => $remboursement,
             'reste_du' => $resteDu,
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
         ];
     }
