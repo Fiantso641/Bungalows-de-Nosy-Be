@@ -8,6 +8,7 @@ use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\Demande;
 use Bungalows\Disponibilite;
+use Bungalows\Tarification;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -71,17 +72,30 @@ Flight::route('POST /devis', function (): void {
         if (!$libre) {
             $erreurs[] = 'Ce bungalow est occupé ou fermé sur les dates demandées.';
         }
+
+        $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
+        $minimum = (new Tarification())->dureeMinimale($nuits);
+        if (count($nuits) < $minimum) {
+            $erreurs[] = 'Séjour trop court : ' . $minimum . ' nuits minimum.';
+        }
     }
 
     if ($erreurs === []) {
-        $nuits = count(Dates::nuits($saisie['arrivee'], $saisie['depart']));
+        $stmt = $db->prepare('SELECT prix_base FROM bungalow WHERE id = :id');
+        $stmt->execute(['id' => $saisie['id_bungalow']]);
+        $base = (int) $stmt->fetchColumn();
+
+        [$detail, $sousTotal] = (new Tarification())->calculer($base, $nuits);
         page([
             'saisie' => $saisie,
             'jour' => $jour,
             'resultat' => [
                 'erreurs' => [],
-                'lignes' => [['Nombre de nuits', (string) $nuits]],
-                'detail' => [],
+                'lignes' => [
+                    ['Nombre de nuits', (string) count($nuits)],
+                    ['Sous-total', $sousTotal],
+                ],
+                'detail' => $detail,
                 'reservable' => false,
             ],
             'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
